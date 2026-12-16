@@ -2,160 +2,177 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Secure checkout at Eco Shop. Pay via card, UPI, or cash on delivery with 256-bit SSL encryption.">
+  <meta name="theme-color" content="#16a34a">
   <title>Eco Shop | Secure Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍀%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<header>
-  <div class="header-container">
-    <a href="index.html" class="logo">
-      <span class="logo-icon">🍀</span>
-      <div><h2>Eco Shop</h2><p>Future is safe with us</p></div>
-    </a>
-    <nav class="nav-menu" id="nav-menu">
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="order.html">Place Order</a>
-      <a href="contact.html">Contact</a>
-      <a href="terms.html">Terms &amp; Conditions</a>
-    </nav>
-    <div class="header-right">
-      <div class="search-box">
-        <input type="text" id="header-search" placeholder="Search products…">
-        <button id="header-search-btn">🔍</button>
-      </div>
-      <a href="order.html" class="cart-icon-btn" id="cart-icon-link" title="View cart">
-        🛒 <span class="cart-badge" id="cart-badge">0</span>
+  <header role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo" aria-label="Eco Shop Home">
+        <span class="logo-icon" aria-hidden="true">🍀</span>
+        <div><h2>Eco Shop</h2><p>Future is safe with us</p></div>
       </a>
-      <a href="login.html" class="header-login-btn" id="account-btn">Login</a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+      <nav class="nav-menu" id="nav-menu" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="order.html">Place Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <div class="header-right">
+        <div class="search-box" role="search" aria-label="Product search">
+          <input type="text" id="header-search" placeholder="Search products…" autocomplete="off" aria-label="Search products">
+          <button id="header-search-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+        </div>
+        <a href="order.html" class="cart-icon-btn" id="cart-icon-link" title="View cart" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="cart-badge zero" id="cart-badge" aria-live="polite">0</span>
+        </a>
+        <a href="login.html" class="header-login-btn" id="account-btn">Login</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="payment-wrapper">
-  <div class="payment-card">
+  <main id="main-content" role="main">
+    <div class="payment-wrapper">
+      <div class="payment-card">
 
-    <div id="payment-form">
-      <div class="payment-header">
-        <div class="icon">💳</div>
-        <h2>Secure Checkout</h2>
-        <p>Choose your preferred payment method below.</p>
-      </div>
-
-      <div class="method-tabs">
-        <button class="method-tab active" onclick="showPayMethod('card', this)">
-          <span class="tab-icon">💳</span>Card
-        </button>
-        <button class="method-tab" onclick="showPayMethod('upi', this)">
-          <span class="tab-icon">📱</span>UPI
-        </button>
-        <button class="method-tab" onclick="showPayMethod('cod', this)">
-          <span class="tab-icon">🚚</span>Cash on Delivery
-        </button>
-      </div>
-
-      <div class="pay-section active" id="card">
-        <div class="form-group">
-          <label>Cardholder Name</label>
-          <input type="text" placeholder="Aditya Sharma" autocomplete="cc-name">
-        </div>
-        <div class="form-group">
-          <label>Card Number</label>
-          <input type="tel" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" autocomplete="cc-number">
-        </div>
-        <div class="two-col">
-          <div class="form-group">
-            <label>Expiry Date</label>
-            <input type="text" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" autocomplete="cc-exp">
+        <div id="payment-form">
+          <div class="payment-header">
+            <div class="icon" aria-hidden="true">💳</div>
+            <h2>Secure Checkout</h2>
+            <p>Choose your preferred payment method below.</p>
           </div>
-          <div class="form-group">
-            <label>CVV</label>
-            <input type="password" placeholder="•••" maxlength="3" autocomplete="cc-csc">
+
+          <div class="method-tabs" role="tablist" aria-label="Payment methods">
+            <button class="method-tab active" role="tab" aria-selected="true" aria-controls="card-panel" id="card-tab" onclick="showPayMethod('card', this)">
+              <span class="tab-icon" aria-hidden="true">💳</span>Card
+            </button>
+            <button class="method-tab" role="tab" aria-selected="false" aria-controls="upi-panel" id="upi-tab" onclick="showPayMethod('upi', this)">
+              <span class="tab-icon" aria-hidden="true">📱</span>UPI
+            </button>
+            <button class="method-tab" role="tab" aria-selected="false" aria-controls="cod-panel" id="cod-tab" onclick="showPayMethod('cod', this)">
+              <span class="tab-icon" aria-hidden="true">🚚</span>Cash on Delivery
+            </button>
           </div>
-        </div>
-      </div>
 
-      <div class="pay-section" id="upi">
-        <div class="qr-section">
-          <p>Scan the QR code with any UPI app to pay.</p>
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=sharmajii0@fam&pn=EcoShop&cu=INR" alt="UPI QR Code" width="168" height="168">
-          <div class="upi-id">📲 ecoshop@upi</div>
-        </div>
-        <div class="form-group" style="margin-top:14px">
-          <label>Or enter your UPI ID</label>
-          <input type="text" placeholder="yourname@bank">
-        </div>
-      </div>
+          <form id="card-form" class="pay-section active" role="tabpanel" aria-labelledby="card-tab">
+            <div class="form-group">
+              <label>Cardholder Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="card-name" placeholder="Aditya Sharma" autocomplete="cc-name" required aria-required="true">
+            </div>
+            <div class="form-group">
+              <label>Card Number <span aria-hidden="true">*</span></label>
+              <input type="tel" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" autocomplete="cc-number" required aria-required="true" inputmode="numeric" pattern="[0-9\s]{19}">
+            </div>
+            <div class="two-col">
+              <div class="form-group">
+                <label>Expiry Date <span aria-hidden="true">*</span></label>
+                <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" autocomplete="cc-exp" required aria-required="true" inputmode="numeric" pattern="(0[1-9]|1[0-2])\s?\/\s?[0-9]{2}">
+              </div>
+              <div class="form-group">
+                <label>CVV <span aria-hidden="true">*</span></label>
+                <div class="pw-wrapper">
+                  <input type="password" id="card-cvv" placeholder="•••" maxlength="3" autocomplete="cc-csc" required aria-required="true" inputmode="numeric" pattern="[0-9]{3}">
+                  <button class="pw-toggle" type="button" onclick="togglePw('card-cvv', this)" aria-label="Toggle CVV visibility">👁️</button>
+                </div>
+              </div>
+            </div>
+          </form>
 
-      <div class="pay-section" id="cod">
-        <div class="cod-message">
-          🚚 <strong>Cash on Delivery</strong> selected.<br>
-          Pay when your order arrives. No prepayment required.
+          <div class="pay-section" id="upi" role="tabpanel" aria-labelledby="upi-tab">
+            <div class="qr-section">
+              <p>Scan the QR code with any UPI app to pay.</p>
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=sharmajii0@fam&pn=EcoShop&cu=INR" alt="UPI QR Code for Eco Shop payments" width="200" height="200" loading="lazy">
+              <div class="upi-id">📲 ecoshop@upi</div>
+            </div>
+            <div class="form-group" style="margin-top:14px">
+              <label>Or enter your UPI ID</label>
+              <input type="text" id="upi-id" placeholder="yourname@bank" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="pay-section" id="cod" role="tabpanel" aria-labelledby="cod-tab">
+            <div class="cod-message">
+              🚚 <strong>Cash on Delivery</strong> selected.<br>
+              Pay when your order arrives. No prepayment required.
+            </div>
+            <div class="form-group">
+              <label>Full Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="cod-name" placeholder="Aditya Sharma" autocomplete="name" required aria-required="true">
+            </div>
+            <div class="form-group">
+              <label>Phone Number <span aria-hidden="true">*</span></label>
+              <input type="tel" id="cod-phone" placeholder="9876543210" maxlength="10" autocomplete="tel" required aria-required="true" inputmode="numeric" pattern="[0-9]{10}">
+            </div>
+          </div>
+
+          <button type="button" class="pay-btn" onclick="confirmPayment()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Confirm Payment</button>
+          <div class="secure-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> 256-bit SSL encrypted — your data is always safe</div>
         </div>
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" placeholder="Aditya Sharma">
+
+        <div class="success-screen" id="success-screen" role="status" aria-live="polite">
+          <span class="big-icon" aria-hidden="true">🎉</span>
+          <h3>Payment Successful!</h3>
+          <p>Your order is confirmed. We'll send your receipt to your email shortly.<br><br>
+          🌳 <strong>A tree is being planted in your name. Thank you for choosing Eco Shop!</strong></p>
+          <br>
+          <a href="index.html" class="btn btn-primary btn-full">Back to Home <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="12 5 19 12 12 19"></polyline><line x1="5" y1="12" x2="19" y2="12"></line></svg></a>
         </div>
-        <div class="form-group">
-          <label>Phone Number</label>
-          <input type="tel" placeholder="9876543210" maxlength="10">
-        </div>
-      </div>
 
-      <button class="pay-btn" onclick="confirmPayment()">🔒 Confirm Payment</button>
-      <div class="secure-note">🔒 256-bit SSL encrypted — your data is always safe</div>
-    </div>
-
-    <div class="success-screen" id="success-screen">
-      <span class="big-icon">🎉</span>
-      <h3>Payment Successful!</h3>
-      <p>Your order is confirmed. We'll send your receipt to your email shortly.<br><br>
-      🌳 <strong>A tree is being planted in your name. Thank you for choosing Eco Shop!</strong></p>
-      <br>
-      <a href="index.html" class="btn btn-primary btn-full">Back to Home →</a>
-    </div>
-
-  </div>
-</div>
-
-<footer class="footer">
-  <div class="footer-container">
-    <div class="footer-brand">
-      <div class="logo-icon">🍀</div>
-      <h3>Eco Shop</h3>
-      <p>Sustainable electronics for a greener tomorrow. We plant a tree for every order placed.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Products</a></li>
-        <li><a href="order.html">Place Order</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="terms.html">Terms &amp; Conditions</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Stay in Touch</h4>
-      <p>Enter your email for the latest eco deals.</p>
-      <div class="subscribe-box">
-        <input type="email" placeholder="Your email address">
-        <button>➤</button>
       </div>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2025 Eco Shop. All rights reserved.</span>
-    <span>🌱 Carbon Neutral Shipping</span>
-  </div>
-</footer>
+  </main>
 
-<script src="main.js"></script>
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo-icon" aria-hidden="true">🍀</div>
+        <h3>Eco Shop</h3>
+        <p>Sustainable electronics for a greener tomorrow. We plant a tree for every order placed.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="order.html">Place Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Stay in Touch</h4>
+        <p>Enter your email for the latest eco deals.</p>
+        <div class="subscribe-box" role="search">
+          <input type="email" id="footer-email" placeholder="Your email address" aria-label="Email address for newsletter">
+          <button id="footer-subscribe" aria-label="Subscribe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Eco Shop. All rights reserved.</span>
+      <span>🌱 Carbon Neutral Shipping</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="main.js"></script>
 </body>
 </html>

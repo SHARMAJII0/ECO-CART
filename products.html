@@ -2,161 +2,157 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Browse Eco Shop's certified sustainable electronics — eco phones, laptops, speakers and headphones. All products are eco-certified and built to last.">
+  <meta name="theme-color" content="#16a34a">
   <title>Eco Shop | Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍀%3C/text%3E%3C/svg%3E">
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<header>
-  <div class="header-container">
-    <a href="index.html" class="logo">
-      <span class="logo-icon">🍀</span>
-      <div><h2>Eco Shop</h2><p>Future is safe with us</p></div>
-    </a>
-    <nav class="nav-menu" id="nav-menu">
-      <a href="index.html">Home</a>
-      <a href="products.html">Products</a>
-      <a href="order.html">Place Order</a>
-      <a href="contact.html">Contact</a>
-      <a href="terms.html">Terms &amp; Conditions</a>
-    </nav>
-    <div class="header-right">
-      <div class="search-box">
-        <input type="text" id="header-search" placeholder="Search products…">
-        <button id="header-search-btn">🔍</button>
-      </div>
-      <a href="order.html" class="cart-icon-btn" id="cart-icon-link" title="View cart">
-        🛒 <span class="cart-badge" id="cart-badge">0</span>
+  <header role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo" aria-label="Eco Shop Home">
+        <span class="logo-icon" aria-hidden="true">🍀</span>
+        <div><h2>Eco Shop</h2><p>Future is safe with us</p></div>
       </a>
-      <a href="login.html" class="header-login-btn" id="account-btn">Login</a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
+      <nav class="nav-menu" id="nav-menu" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html" aria-current="page">Products</a>
+        <a href="order.html">Place Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <div class="header-right">
+        <div class="search-box" role="search" aria-label="Product search">
+          <input type="text" id="header-search" placeholder="Search products…" autocomplete="off" aria-label="Search products">
+          <button id="header-search-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+        </div>
+        <a href="order.html" class="cart-icon-btn" id="cart-icon-link" title="View cart" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="cart-badge zero" id="cart-badge" aria-live="polite">0</span>
+        </a>
+        <a href="login.html" class="header-login-btn" id="account-btn">Login</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<div class="page-hero">
-  <h1>Our Products</h1>
-  <p>Certified sustainable electronics — better for you, better for the planet.</p>
-</div>
+  <main id="main-content" role="main">
+    <div class="page-hero">
+      <h1>Our Products</h1>
+      <p>Certified sustainable electronics — better for you, better for the planet.</p>
+    </div>
 
-<section class="products-section">
-  <div class="product-grid">
-
-    <!-- id="card-phone" replaces data-name="Eco Phone" data-price="39999" -->
-    <div class="product-card" id="card-phone">
-      <div class="product-thumb"><img src="images/phone.jpeg" alt="Eco Phone"></div>
-      <div class="product-body">
-        <h3>Eco Phone</h3>
-        <p class="product-desc">Built with recycled aluminium and bamboo composites. 3-day battery life, zero harmful chemicals.</p>
-        <div class="eco-tag">🌱 Eco Certified</div>
-        <div class="product-price">₹39,999</div>
-        <div class="product-actions">
-          <div class="qty-box">
-            <button class="qty-minus">−</button>
-            <span class="qty-count">1</span>
-            <button class="qty-plus">+</button>
+    <section class="products-section" aria-labelledby="products-grid-title">
+      <div class="container">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; margin-bottom: 32px;">
+          <h2 id="products-grid-title" style="font-family: 'Playfair Display', serif; font-size: var(--fs-2xl); color: var(--dark);">All Products</h2>
+          <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+            <label for="sort-products" class="visually-hidden">Sort products</label>
+            <select id="sort-products" class="form-group" style="margin: 0; padding: 10px 14px; min-width: 180px; background: var(--white);">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name-az">Name: A to Z</option>
+            </select>
+            <label for="filter-category" class="visually-hidden">Filter by category</label>
+            <select id="filter-category" class="form-group" style="margin: 0; padding: 10px 14px; min-width: 160px; background: var(--white);">
+              <option value="all">All Categories</option>
+              <option value="phones">Phones</option>
+              <option value="laptops">Laptops</option>
+              <option value="audio">Audio</option>
+            </select>
           </div>
-          <button class="add-to-cart">Add to Cart</button>
+        </div>
+
+        <div class="product-grid" id="product-grid" role="list" aria-label="Product listings">
+          <!-- Products loaded dynamically via JS -->
+        </div>
+
+        <div id="no-products" class="center-text" style="display: none; padding: 60px 20px;">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--muted-light)" stroke-width="1.5" style="margin-bottom: 16px;" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <h3 style="font-family: 'Playfair Display', serif; font-size: var(--fs-xl); color: var(--dark); margin-bottom: 8px;">No products found</h3>
+          <p style="color: var(--muted);">Try adjusting your search or filter criteria.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo-icon" aria-hidden="true">🍀</div>
+        <h3>Eco Shop</h3>
+        <p>Sustainable electronics for a greener tomorrow. We plant a tree for every order placed.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="order.html">Place Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Stay in Touch</h4>
+        <p>Enter your email for the latest eco deals.</p>
+        <div class="subscribe-box" role="search">
+          <input type="email" id="footer-email" placeholder="Your email address" aria-label="Email address for newsletter">
+          <button id="footer-subscribe" aria-label="Subscribe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
         </div>
       </div>
     </div>
+    <div class="footer-bottom">
+      <span>© 2025 Eco Shop. All rights reserved.</span>
+      <span>🌱 Carbon Neutral Shipping</span>
+    </div>
+  </footer>
 
-    <!-- id="card-laptop" replaces data-name="Eco Laptop" data-price="99999" -->
-    <div class="product-card" id="card-laptop">
-      <div class="product-thumb"><img src="images/laptop.jpg" alt="Eco Laptop"></div>
-      <div class="product-body">
-        <h3>Eco Laptop</h3>
-        <p class="product-desc">Energy-star rated, made with 70% recycled parts. Powerful performance with a minimal footprint.</p>
-        <div class="eco-tag">🌱 Eco Certified</div>
-        <div class="product-price">₹99,999</div>
-        <div class="product-actions">
-          <div class="qty-box">
-            <button class="qty-minus">−</button>
-            <span class="qty-count">1</span>
-            <button class="qty-plus">+</button>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Product Quick View Modal -->
+  <div class="quickview-overlay" id="quickview-overlay" role="dialog" aria-modal="true" aria-labelledby="qv-title" style="display: none;">
+    <button class="quickview-close" id="quickview-close" aria-label="Close quick view"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+    <div class="quickview-modal">
+      <div class="quickview-gallery">
+        <img id="qv-image" src="" alt="" loading="lazy">
+      </div>
+      <div class="quickview-content">
+        <span class="eco-tag" id="qv-eco-tag">🌱 Eco Certified</span>
+        <h2 id="qv-title"></h2>
+        <div class="product-price" id="qv-price"></div>
+        <p class="product-desc" id="qv-desc"></p>
+        <div class="quickview-meta">
+          <div class="quickview-meta-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Secure Checkout</div>
+          <div class="quickview-meta-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><polyline points="16 11 12 15 8 11"></polyline></svg>Carbon Neutral Shipping</div>
+          <div class="quickview-meta-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><polyline points="16 11 12 15 8 11"></polyline></svg>7-Day Returns</div>
+        </div>
+        <div class="quickview-actions">
+          <div class="quickview-qty">
+            <button id="qv-qty-minus" aria-label="Decrease quantity">−</button>
+            <input type="number" id="qv-qty" value="1" min="1" max="99" aria-label="Quantity" inputmode="numeric">
+            <button id="qv-qty-plus" aria-label="Increase quantity">+</button>
           </div>
-          <button class="add-to-cart">Add to Cart</button>
+          <button class="quickview-add-cart" id="qv-add-cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>Add to Cart</button>
+          <button class="quickview-wishlist" id="qv-wishlist" aria-label="Add to wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></button>
         </div>
       </div>
     </div>
-
-    <!-- id="card-speaker" replaces data-name="Eco Speaker" data-price="39999" -->
-    <div class="product-card" id="card-speaker">
-      <div class="product-thumb"><img src="images/speaker.jpeg" alt="Eco Speaker"></div>
-      <div class="product-body">
-        <h3>Eco Speaker</h3>
-        <p class="product-desc">Solar-charging Bluetooth speaker with biodegradable cork body and 360° rich sound.</p>
-        <div class="eco-tag">🌱 Eco Certified</div>
-        <div class="product-price">₹9,999</div>
-        <div class="product-actions">
-          <div class="qty-box">
-            <button class="qty-minus">−</button>
-            <span class="qty-count">1</span>
-            <button class="qty-plus">+</button>
-          </div>
-          <button class="add-to-cart">Add to Cart</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- id="card-headphones" replaces data-name="Eco Headphones" data-price="99999" -->
-    <div class="product-card" id="card-headphones">
-      <div class="product-thumb"><img src="images/headphon.jpg" alt="Eco Headphones"></div>
-      <div class="product-body">
-        <h3>Eco Headphones</h3>
-        <p class="product-desc">Premium noise-cancelling headphones made from ocean-recycled plastics. 40-hour battery.</p>
-        <div class="eco-tag">🌱 Eco Certified</div>
-        <div class="product-price">₹4,999</div>
-        <div class="product-actions">
-          <div class="qty-box">
-            <button class="qty-minus">−</button>
-            <span class="qty-count">1</span>
-            <button class="qty-plus">+</button>
-          </div>
-          <button class="add-to-cart">Add to Cart</button>
-        </div>
-      </div>
-    </div>
-
   </div>
-</section>
 
-<footer class="footer">
-  <div class="footer-container">
-    <div class="footer-brand">
-      <div class="logo-icon">🍀</div>
-      <h3>Eco Shop</h3>
-      <p>Sustainable electronics for a greener tomorrow. We plant a tree for every order placed.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Quick Links</h4>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Products</a></li>
-        <li><a href="order.html">Place Order</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="terms.html">Terms &amp; Conditions</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h4>Stay in Touch</h4>
-      <p>Enter your email for the latest eco deals.</p>
-      <div class="subscribe-box">
-        <input type="email" placeholder="Your email address">
-        <button>➤</button>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2025 Eco Shop. All rights reserved.</span>
-    <span>🌱 Carbon Neutral Shipping</span>
-  </div>
-</footer>
-
-<script src="main.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
