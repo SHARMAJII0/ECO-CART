@@ -1340,6 +1340,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuickviewModal();
   initSortFilter();
   updateLoginCartPill();
+  initCartDrawer();
   initChatbot();
 
   // Page-specific initializations
@@ -1365,6 +1366,27 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(style);
   }
 });
+
+/* ── CART DRAWER BINDINGS ── */
+function initCartDrawer() {
+  const cartLink = document.getElementById('cart-icon-link');
+  if (cartLink) {
+    cartLink.addEventListener('click', (e) => {
+      // on order page let it behave normally? no, open drawer for quick view
+      e.preventDefault();
+      openCartQuickview();
+    });
+  }
+  const overlay = document.getElementById('cart-overlay');
+  const closeBtn = document.getElementById('cqv-close');
+  const cont = document.getElementById('cqv-continue');
+  overlay?.addEventListener('click', closeCartQuickview);
+  closeBtn?.addEventListener('click', closeCartQuickview);
+  cont?.addEventListener('click', closeCartQuickview);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeCartQuickview(); closeQuickview(); }
+  });
+}
 
 /* ── ACTIVE NAV LINK ── */
 function setActiveNavLink() {

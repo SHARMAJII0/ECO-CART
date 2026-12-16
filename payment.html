@@ -171,6 +171,20 @@
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
   </button>
 
+
+  <!-- Cart Drawer -->
+  <div class="cart-quickview-overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-quickview-panel" id="cart-panel" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cqv-header">
+      <h3>Your Cart</h3>
+      <button class="cqv-close" id="cqv-close" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cqv-body" id="cqv-body"></div>
+    <div class="cqv-footer">
+      <a href="order.html" class="btn btn-primary btn-full">Checkout</a>
+      <button class="btn btn-outline btn-full" id="cqv-continue" style="margin-top:10px;">Continue Shopping</button>
+    </div>
+  </aside>
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="main.js"></script>
