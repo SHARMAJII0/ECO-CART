@@ -1,88 +1,70 @@
-# 🌿 Eco-Cart (Eco Shop)
+# Eco-Cart (Eco Shop) 🌿
 
-A responsive, front-end e-commerce demo for sustainable electronics — built with **vanilla HTML, CSS, and JavaScript** (no frameworks).
+This is a small front-end project I built for a sustainable electronics store concept. The idea is simple: sell eco-friendly gadgets in a clean, easy-to-use shop.
 
-> **Live-ready static site**: just open `index.html` or deploy with GitHub Pages.
+It’s built with plain **HTML, CSS, and JavaScript** — no frameworks, no build step. I wanted it to feel like a real store, but still be simple to read and tweak.
 
-## ✨ Features
+## What it does
 
-- **Modern responsive UI** — mobile-first layout with fluid typography (`clamp()`), flexible grids, and breakpoints for phone/tablet/desktop.
-- **Dynamic shopping experience**
-  - Add-to-cart with persistent `localStorage` cart
-  - Cart drawer (quick view) + cart summary on order page
-  - Quantity controls and remove-from-cart
-  - Product quick-view modal
-  - Sort & filter on products page
-  - Live header cart badge
-- **Polished interactions**
-  - Sticky header with scroll behavior
-  - Scroll-reveal animations & animated stat counters
-  - Toast notifications
-  - Back-to-top button
-  - Mobile hamburger navigation
-- **Accessible & device-friendly**
-  - Semantic landmarks, labels, skip link, focus-visible styles
-  - `viewport-fit=cover` + safe-area padding for notched devices
-  - Respects `prefers-reduced-motion`
-  - Lazy-loaded images
-- **Multi-page flow**: Home, Products, Order/Cart, Payment, Login, Contact, Terms.
+- Works well on mobile, tablet, and desktop
+- Shows products with search, category filters, and sorting
+- Lets you add items to a cart (saved in your browser with `localStorage`)
+- Has a cart drawer so you can check your cart from any page
+- Includes a quick product preview modal
+- Has an order form with basic validation
+- Includes a demo payment page (card / UPI / cash on delivery UI)
+- Has a simple demo login/signup flow (also saved locally)
+- Includes a contact/feedback form and shows saved feedback on the home page
+- Small UI touches like toasts, scroll reveal, sticky header, and a back-to-top button
 
-## 🧱 Tech Stack
+## Pages
 
-- **HTML5** — semantic structure
-- **CSS3** — custom properties, Grid/Flexbox, responsive clamp() sizing
-- **JavaScript (ES6)** — DOM interactions, localStorage cart, UI behaviors
-- **Google Fonts** — Playfair Display + Sora
+- `index.html` — home page
+- `pages/products.html` — product catalog
+- `pages/order.html` — cart + order form
+- `pages/payment.html` — demo checkout
+- `pages/login.html` — login/signup demo
+- `pages/contact.html` — contact & feedback
+- `pages/terms.html` — terms and conditions
 
-## 📁 Project Structure
+## Project structure
 
 ```text
 ECO-CART/
-├── index.html        # Home / landing page
-├── products.html     # Product listing (filter/sort/quick view)
-├── order.html        # Cart summary + order form
-├── payment.html      # Payment flow
-├── login.html        # Login/signup UI
-├── contact.html      # Contact/feedback form
-├── terms.html        # Terms & conditions
-├── style.css         # Global styles (responsive)
-├── main.js           # App behavior (cart, UI, interactions)
-├── images/           # Product images
+├── index.html
+├── pages/
+│   ├── products.html
+│   ├── order.html
+│   ├── payment.html
+│   ├── login.html
+│   ├── contact.html
+│   └── terms.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+├── assets/
+│   └── images/
 └── README.md
 ```
 
-## 🚀 Run Locally
+## Run it locally
 
-No build step required.
+No install needed.
 
-1. Clone the repo:
-   ```bash
-   git clone https://github.com/SHARMAJII0/ECO-CART.git
-   cd ECO-CART
-   ```
-2. Open `index.html` in your browser  
-   *(or use VS Code “Live Server” for the best experience).*
+1. Clone or download the repo
+2. Open `index.html` in your browser
 
-## 🌐 Deploy (GitHub Pages)
+If you use VS Code, the Live Server extension is handy too.
 
-1. Push to the `main` branch.
-2. In GitHub: **Settings → Pages**.
-3. Source: **Deploy from a branch** → `main` / `/ (root)`.
-4. Save — your site will be published at the Pages URL.
+## Notes
 
-## 📱 Responsive Notes
+- This is a front-end demo (no backend).
+- Cart, login, and order info are stored in `localStorage` in your browser.
+- The payment page is only a UI demo — it doesn’t process real payments.
 
-The UI is tuned for common widths (360px phones up to large desktops) using:
-- fluid type/spacing with `clamp()`
-- responsive grids (`auto-fit/minmax`)
-- mobile navigation drawer
-- touch-friendly targets (44px+)
+## Author
 
-## 👤 Author
+Made by **SHARMAJII0**.
 
-**SHARMAJII0**  
-GitHub: https://github.com/SHARMAJII0
-
-## 📄 License
-
-This project is for educational/demo purposes.
+If you spot something broken or want to improve it, feel free to open an issue or PR.

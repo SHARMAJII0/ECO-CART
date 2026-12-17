@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Secure demo checkout for Eco Shop. Choose card, UPI, or cash on delivery.">
+  <meta name="theme-color" content="#16a34a">
+  <title>Eco Shop | Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌿%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header role="banner">
+    <div class="header-container">
+      <a href="../index.html" class="logo" aria-label="Eco Shop Home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        <div><h2>Eco Shop</h2><p>Future is safe with us</p></div>
+      </a>
+      <nav class="nav-menu" id="nav-menu" role="navigation" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="order.html">Place Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </nav>
+      <div class="header-right">
+        <div class="search-box" role="search" aria-label="Product search">
+          <input type="text" id="header-search" placeholder="Search products..." autocomplete="off" aria-label="Search products">
+          <button id="header-search-btn" aria-label="Search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
+        </div>
+        <a href="order.html" class="cart-icon-btn" id="cart-icon-link" title="View cart" aria-label="Shopping cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <span class="cart-badge zero" id="cart-badge" aria-live="polite">0</span>
+        </a>
+        <a href="login.html" class="header-login-btn" id="account-btn">Login</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" role="main">
+    <div class="payment-wrapper">
+      <div class="payment-card">
+        <div id="payment-form">
+          <div class="payment-header">
+            <div class="icon" aria-hidden="true">💳</div>
+            <h2>Secure checkout</h2>
+            <p>Pick a payment method below. This is a demo checkout, so no real payment is taken.</p>
+          </div>
+
+          <div id="payment-order-summary" class="cart-summary-box" style="margin-bottom:20px;"></div>
+
+          <div class="method-tabs" role="tablist" aria-label="Payment methods">
+            <button class="method-tab active" role="tab" aria-selected="true" aria-controls="card" id="card-tab" data-pay-method="card" onclick="showPayMethod('card', this)">
+              <span class="tab-icon" aria-hidden="true">💳</span>Card
+            </button>
+            <button class="method-tab" role="tab" aria-selected="false" aria-controls="upi" id="upi-tab" data-pay-method="upi" onclick="showPayMethod('upi', this)">
+              <span class="tab-icon" aria-hidden="true">📱</span>UPI
+            </button>
+            <button class="method-tab" role="tab" aria-selected="false" aria-controls="cod" id="cod-tab" data-pay-method="cod" onclick="showPayMethod('cod', this)">
+              <span class="tab-icon" aria-hidden="true">🚚</span>Cash on delivery
+            </button>
+          </div>
+
+          <div class="pay-section active" id="card" role="tabpanel" aria-labelledby="card-tab">
+            <form id="card-form" novalidate onsubmit="event.preventDefault(); processPayment();">
+              <div class="form-group">
+                <label for="card-name">Cardholder name <span aria-hidden="true">*</span></label>
+                <input type="text" id="card-name" placeholder="Aditya Sharma" autocomplete="cc-name" required aria-required="true">
+              </div>
+              <div class="form-group">
+                <label for="card-number">Card number <span aria-hidden="true">*</span></label>
+                <input type="tel" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)" autocomplete="cc-number" required aria-required="true" inputmode="numeric">
+              </div>
+              <div class="two-col">
+                <div class="form-group">
+                  <label for="card-expiry">Expiry date <span aria-hidden="true">*</span></label>
+                  <input type="text" id="card-expiry" placeholder="MM / YY" maxlength="7" oninput="formatExpiry(this)" autocomplete="cc-exp" required aria-required="true" inputmode="numeric">
+                </div>
+                <div class="form-group">
+                  <label for="card-cvv">CVV <span aria-hidden="true">*</span></label>
+                  <div class="pw-wrapper">
+                    <input type="password" id="card-cvv" placeholder="•••" maxlength="3" autocomplete="cc-csc" required aria-required="true" inputmode="numeric">
+                    <button class="pw-toggle" type="button" onclick="togglePw('card-cvv', this)" aria-label="Toggle CVV visibility">👁</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div class="pay-section" id="upi" role="tabpanel" aria-labelledby="upi-tab">
+            <div class="qr-section">
+              <p>Scan this QR with any UPI app, or enter your UPI ID.</p>
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=ecoshop@upi&pn=EcoShop&cu=INR" alt="UPI QR code for Eco Shop payments" width="200" height="200" loading="lazy">
+              <div class="upi-id">ecoshop@upi</div>
+            </div>
+            <div class="form-group" style="margin-top:14px">
+              <label for="upi-id">Your UPI ID (optional)</label>
+              <input type="text" id="upi-id" placeholder="yourname@upi" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="pay-section" id="cod" role="tabpanel" aria-labelledby="cod-tab">
+            <div class="cod-note">
+              <span class="cod-icon" aria-hidden="true">📦</span>
+              <h3>Cash on delivery</h3>
+              <p>Pay in cash when your order arrives. Please keep the exact amount handy if possible.</p>
+            </div>
+          </div>
+
+          <button type="button" class="pay-btn" id="pay-btn" onclick="processPayment()">Pay securely
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </button>
+          <p class="secure-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Demo checkout only. No real payment is processed.</p>
+        </div>
+
+        <div id="payment-success" style="display:none; text-align:center; padding: 30px 10px;">
+          <div style="font-size:64px; margin-bottom:12px;">✅</div>
+          <h2 style="font-family: 'Playfair Display', serif; color: var(--dark); margin-bottom: 10px;">Payment successful!</h2>
+          <p style="color: var(--muted); margin-bottom: 20px;">Thanks for your order. This was a demo checkout, so no real payment was taken.</p>
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a href="../index.html" class="btn btn-primary">Back to home</a>
+            <a href="products.html" class="btn btn-outline">Shop more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo-icon" aria-hidden="true">🌿</div>
+        <h3>Eco Shop</h3>
+        <p>Sustainable electronics for a greener tomorrow. We plant a tree for every order placed.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="order.html">Place Order</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Stay in Touch</h4>
+        <p>Get eco tips and exclusive deals.</p>
+        <div class="subscribe-box">
+          <label for="footer-email" class="visually-hidden">Email address</label>
+          <input type="email" id="footer-email" placeholder="Your email address" autocomplete="email">
+          <button id="footer-subscribe" aria-label="Subscribe">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Eco Shop. Made with care for the planet.</p>
+      <div class="footer-bottom-links">
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
+  <!-- Cart Drawer -->
+  <div class="cart-quickview-overlay" id="cart-overlay" aria-hidden="true"></div>
+  <aside class="cart-quickview-panel" id="cart-panel" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cqv-header">
+      <h3>Your Cart</h3>
+      <button class="cqv-close" id="cqv-close" aria-label="Close cart">&times;</button>
+    </div>
+    <div class="cqv-body" id="cqv-body"></div>
+    <div class="cqv-footer">
+      <a href="order.html" class="btn btn-primary btn-full">Checkout</a>
+      <button class="btn btn-outline btn-full" id="cqv-continue" type="button" style="margin-top:10px;">Continue shopping</button>
+    </div>
+  </aside>
+
+<div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

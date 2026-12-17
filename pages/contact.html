@@ -8,7 +8,7 @@
   <title>Eco Shop | Contact Us</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/style.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍀%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -16,12 +16,12 @@
 
   <header role="banner">
     <div class="header-container">
-      <a href="index.html" class="logo" aria-label="Eco Shop Home">
+      <a href="../index.html" class="logo" aria-label="Eco Shop Home">
         <span class="logo-icon" aria-hidden="true">🍀</span>
         <div><h2>Eco Shop</h2><p>Future is safe with us</p></div>
       </a>
       <nav class="nav-menu" id="nav-menu" role="navigation" aria-label="Main navigation">
-        <a href="index.html">Home</a>
+        <a href="../index.html">Home</a>
         <a href="products.html">Products</a>
         <a href="order.html">Place Order</a>
         <a href="contact.html" aria-current="page">Contact</a>
@@ -126,7 +126,7 @@
       <div class="footer-col">
         <h4>Quick Links</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
+          <li><a href="../index.html">Home</a></li>
           <li><a href="products.html">Products</a></li>
           <li><a href="order.html">Place Order</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -151,8 +151,6 @@
   <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg>
   </button>
-
-
   <!-- Cart Drawer -->
   <div class="cart-quickview-overlay" id="cart-overlay" aria-hidden="true"></div>
   <aside class="cart-quickview-panel" id="cart-panel" aria-hidden="true" aria-label="Shopping cart">
@@ -163,11 +161,13 @@
     <div class="cqv-body" id="cqv-body"></div>
     <div class="cqv-footer">
       <a href="order.html" class="btn btn-primary btn-full">Checkout</a>
-      <button class="btn btn-outline btn-full" id="cqv-continue" style="margin-top:10px;">Continue Shopping</button>
+      <button class="btn btn-outline btn-full" id="cqv-continue" type="button" style="margin-top:10px;">Continue shopping</button>
     </div>
   </aside>
-  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="main.js"></script>
+
+<div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../js/main.js"></script>
 </body>
 </html>
