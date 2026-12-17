@@ -254,7 +254,7 @@ function updateCartQuickview() {
 
   const cart = getCart();
   if (cart.length === 0) {
-    body.innerHTML = '<div class="cqv-empty"><span>🛒</span>Your cart is empty.</p><a href="' + pageUrl('products.html') + '" class="btn btn-primary" style="display:inline-flex;">Browse products</a></div>';
+    body.innerHTML = '<div class="cqv-empty"><span>🛒</span><p>Your cart is empty.</p><a href="' + pageUrl('products.html') + '" class="btn btn-primary" style="display:inline-flex;">Browse products</a></div>';
     return;
   }
 
